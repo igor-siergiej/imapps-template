@@ -130,7 +130,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: fallow-rs/fallow@e36026dfc0f00bfdf8dab889efc58ab86e5ec466 # v2
+      - uses: fallow-rs/fallow@4c2eede9e2335822a275bf1bbd2a9023286d25a4 # v3.49.0
         with:
           command: audit
           comment: true
