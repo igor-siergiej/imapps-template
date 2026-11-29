@@ -26,7 +26,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@imapps/dev-scripts": "7.0.0",
-    "@imapps/oxc-config": "7.0.1",
+    "@imapps/oxc-config": "9.0.0",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/exec": "^7.1.0",
@@ -43,7 +43,7 @@
   },
   "catalog": {
     "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
-    "vite-plus": "1.6.0"
+    "vite-plus": "1.8.0"
   },
   "overrides": {
     "vite": "catalog:",
