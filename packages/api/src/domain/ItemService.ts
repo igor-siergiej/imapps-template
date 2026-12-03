@@ -9,14 +9,17 @@ export class ItemService {
         private readonly idGenerator: IdGenerator
     ) {}
 
+    // fallow-ignore-next-line unused-class-member -- called through the DI container
     listItems(): Promise<Array<Item>> {
         return this.repository.getAll();
     }
 
+    // fallow-ignore-next-line unused-class-member -- called through the DI container
     getItem(id: string): Promise<Item | null> {
         return this.repository.getById(id);
     }
 
+    // fallow-ignore-next-line unused-class-member -- called through the DI container
     async createItem(name: string): Promise<Item> {
         const item: Item = {
             id: this.idGenerator.generate(),
@@ -29,6 +32,7 @@ export class ItemService {
         return item;
     }
 
+    // fallow-ignore-next-line unused-class-member -- called through the DI container
     deleteItem(id: string): Promise<boolean> {
         return this.repository.delete(id);
     }
