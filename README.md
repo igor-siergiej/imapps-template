@@ -40,7 +40,7 @@ Not renamed for you:
 | Shared types | `packages/types` (Zod), consumed raw |
 | Lint / format / types | `vp check`: Oxlint (+ anti-slop rules, type-aware) and Oxfmt via `@imapps/oxc-config`, configured in root `vite.config.ts` |
 | Hooks | Vite+ (`.vite-hooks/`): `pre-commit` → `vp staged` (`vp check --fix` on staged files), `commit-msg` → commitlint (Conventional Commits) |
-| Release | semantic-release (`.releaserc.json`) |
+| Release | semantic-release (`release.config.mjs`, via `@imapps/release-config`) |
 | Dead code | Fallow (`bun run audit` locally, `fallow-rs/fallow` action on PRs) |
 | CI | GitHub Actions (`.github/workflows`), shared scripts via `workflows-utils` submodule |
 | Containers | `Dockerfile.api` (single Bun bundle, runs as `bun`, `:3001`), `Dockerfile.web` (Vite build served by nginx, `:3000`) |
@@ -137,4 +137,4 @@ How the homelab routes and deploys is documented in `foundry/docs/homelab.md`; r
 ## Known gaps in the template
 
 - CI runs `bun run --filter @my-app/api test integration` but no integration test file exists yet.
-- `@imapps/oxc-config` pins `oxlint`/`oxfmt` as exact peers (`1.90.0` / `0.75.0`) while `vite-plus` bundles its own (currently `1.91.0` / `0.76.0`); bun only warns and the presets work, but bump them together (dependabot groups them).
+- `@imapps/oxc-config` depends on its own `oxlint`/`oxfmt` while `vite-plus` bundles its own; bump them together (Renovate's `toolchain` group does).
